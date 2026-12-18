@@ -1,0 +1,27 @@
+[package]
+name = "mpy-pyboard"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[features]
+default = ["flash"]
+flash = ["dep:cortex-m-rt", "stm32f4/rt"]
+ram-probe = []
+
+[dependencies]
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+cortex-m-rt = { version = "0.7.5", optional = true }
+emballoc = "0.3.0"
+mpy-run = { path = ".." }
+static_cell = "2.1.1"
+stm32f4 = { version = "0.16.0", default-features = false, features = ["stm32f405", "critical-section"], optional = true }
+
+[profile.release]
+opt-level = "z"
+lto = true
+panic = "abort"
